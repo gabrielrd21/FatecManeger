@@ -1,0 +1,191 @@
+<!DOCTYPE html> <!-- Define que o documento é HTML5 -->
+<html lang="pt-br"> <!--Da inicio ao documento HTML configurando para o idioma português do Brasil -->
+<head> <!-- Contém metadados e links para os recursos externos que não aparecem visualmente -->
+  <meta charset="UTF-8"> <!-- Define a codificação de caracteres para suportar os acentos e símbolos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!--Garante a responsividade, ajustando a largura ao dispositivo -->
+  <title>FaTech Manager - Cadastros</title> <!-- Define o título que ira aparecer na aba do navegador -->
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Importa o CSS do Bootstrap para estilização de componentes -->
+
+  <!-- Ícones Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"> <!-- Importa a biblioteca de ícones do Bootstrap -->
+
+  <style>    /** Da inicio ao bloco de estilos do CSS internos **/
+    body { /**Define uma fonte moderna e legível para o corpo da página**/
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+  </style> <!--Fecha o bloco de estilos CSS-->
+</head> <!--Fecha o cabeçalho do documento-->
+<body> <!--Inicia o conteúdo visível da página-->
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark"> <!--Cria uma barra de navegação escura que expande em telas grandes-->
+    <div class="container"> <!--Centraliza o conteúdo da navbar dentro de um limite de largura-->
+      <a class="navbar-brand fw-bold" href="index.html"> <!--Define o logotipo/nome da marca em negrito-->
+        <i class="bi bi-cpu"></i> FaTech Manager <!-- Adiciona um ícone de processador do lado do nome da marca-->
+      </a> <!--Fecha o link da marca-->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"> <!--Cria o botão "hambúrguer" para dispositivos móveis-->
+        <span class="navbar-toggler-icon"></span> <!--Ícone do visual do botão de expansão do menu-->
+      </button> <!-- Fecha o botão de alternar-->
+
+      <div class="collapse navbar-collapse" id="menu"> <!-- Agrupa links de navegação para serem escondidos no mobile-->
+        <ul class="navbar-nav ms-auto"> <!--Lista de links com alinhamento à direita-->
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li> <!--Link para a página inicial-->
+          <li class="nav-item"><a class="nav-link active" href="cadastros.html">Cadastros</a></li> <!--Link para a página atual, marcando como ativo-->
+          <li class="nav-item"><a class="nav-link" href="listagem.html">Listagem</a></li> <!--Link para a página de listagem de dados-->
+        </ul> <!-- Fecha lista de links.-->
+      </div> <!--Fecha container de colapso-->
+    </div> <!-- Fecha container da navbar-->
+  </nav> <!--Fecha barra de navegação-->
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <section class="container my-5"> <!-- Define seção com a margem na vertical para o conteúdo principal-->
+    <h2 class="text-center mb-4 fw-bold">Cadastro de Clientes</h2> <!--Título principal centralizado em negrito-->
+    <p class="text-muted text-center mb-5">Preencha as informações abaixo para cadastrar um novo cliente.</p> <!--Preencha as informações abaixo para cadastrar um novo cliente--> <!-- Texto para instrução discreto (cor cinza)-->
+
+    <!-- Formulário com validação Bootstrap -->
+    <form class="needs-validation" novalidate id="formCadastro"> <!--Inicia o formulário desativando a validação padrão do navegador para usar a do Bootstrap-->
+      <div class="row g-3"> <!--Cria uma linha de grade com espaçamento entre colunas-->
+        <!-- Nome -->
+        <div class="col-md-6"> <!--Coluna que ocupa metade da largura em telas médias ou maiores-->
+          <label for="nome" class="form-label fw-semibold">Nome completo</label> <!--Rótulo do campo de nome-->
+          <input type="text" class="form-control" id="nome" placeholder="Digite o nome" required> <!--Campo de texto obrigatório para nome-->
+          <div class="invalid-feedback">Informe o nome completo.</div> <!--Mensagem de erro se o campo estiver vazio-->
+        </div> <!--Fecha a coluna do nome-->
+
+        <!-- E-mail -->
+        <div class="col-md-6"> <!--Coluna para o e-mail-->
+          <label for="email" class="form-label fw-semibold">E-mail</label> <!--Rótulo do campo de e-mail-->
+          <input type="email" class="form-control" id="email" placeholder="email@exemplo.com" required> <!--Campo de e-mail com validação e formato obrigatória-->
+          <div class="invalid-feedback">Informe um e-mail válido.</div> <!--Mensagem com erro para e-mail inválido ou vazio-->
+        </div> <!--Fecha a coluna de e-mail-->
+
+        <!-- Telefone -->
+        <div class="col-md-6"> <!--Coluna para o telefone-->
+          <label for="telefone" class="form-label fw-semibold">Telefone</label> <!--Rótulo do campo de telefone-->
+          <input type="tel" class="form-control" id="telefone" placeholder="(11) 99999-9999" required> <!--Campo de telefone obrigatório-->
+          <div class="invalid-feedback">Informe o telefone.</div> <!--Mensagem de erro para o telefone-->
+        </div> <!--Fecha a coluna de telefone-->
+
+        <!-- Setor -->
+        <div class="col-md-6"> <!--Coluna para selecionar setor-->
+          <label for="setor" class="form-label fw-semibold">Setor</label> <!--Rótulo da lista de seleção-->
+          <select class="form-select" id="setor" required><!--Menu suspenso da seleção obrigatória-->
+            <option value="">Selecione...</option> <!--Opção padrão vazia que reforça a escolha-->
+            <option>Comercial</option> <!--Opção Setor Comercial-->
+            <option>Financeiro</option> <!--Opção Setor Financeiro (repetida no código)-->
+            <option value="TI">TI</option> <!--Opção Setor de TI-->
+            <option value="Financeiro">Financeiro</option> <!--Opção Setor Financeiro-->
+            <option value="RH">RH</option> <!--Opção Setor de Recursos Humanos-->
+            <option>Técnico</option> <!--Opção Setor Técnico-->
+            <option>Suporte</option> <!--Opção Setor de Suporte-->
+          </select> <!--Fecha o menu seleção-->
+          <div class="invalid-feedback">Selecione um setor.</div> <!--Selecione um setor--> <!--Mensagem de erro para setor não escolhido-->
+        </div> <!--Fecha a coluna de setor-->
+
+        <!-- Observações -->
+        <div class="col-12"> <!--Coluna que ocupa a largura total para observações-->
+          <label for="observacoes" class="form-label fw-semibold">Observações</label> <!--Rótulo para a área de texto-->
+          <textarea class="form-control" id="observacoes" rows="3" placeholder="Informações adicionais..."></textarea> <!--Campo de texto de múltiplas linhas-->
+        </div> <!--Fecha a coluna de observações-->
+      </div> <!--Fecha a linha do formulário-->
+
+      <!-- Botão de envio -->
+      <div class="text-center mt-4"> <!--Container centralizado para o botão de envio-->
+        <button class="btn btn-primary btn-lg" type="submit"> <!--Botão principal grande de submissão-->
+          <i class="bi bi-check-circle"></i> Salvar Cadastro <!--Texto do botão com ícone de confirmação-->
+        </button> <!--Fecha o botão-->
+      </div> <!--Fecha o container do botão-->
+    </form> <!--Fecha o formulário-->
+  </section> <!-- Fecha a seção de conteúdo-->
+
+  <!-- ================= MODAL DE CONFIRMAÇÃO ================= -->
+  <div class="modal fade" id="modalSucesso" tabindex="-1" aria-labelledby="modalSucessoLabel" aria-hidden="true"> <!--Estrutura oculta do modal que aparece após o sucesso-->
+    <div class="modal-dialog modal-dialog-centered"> <!--Centraliza o modal verticalmente na tela-->
+      <div class="modal-content"> <!--Caixa de conteúdo do modal-->
+        <div class="modal-header bg-success text-white"> <!--Cabeçalho do modal com fundo verde-->
+          <h5 class="modal-title" id="modalSucessoLabel"><i class="bi bi-check-circle"></i> Cadastro realizado!</h5> <!--Título do modal com ícone-->
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button> <!-- Botão "X" para fechar o modal-->
+        </div> <!--Fecha o cabeçalho-->
+        <div class="modal-body"> <!--Corpo do modal com a mensagem de confirmação-->
+          O cliente foi cadastrado com sucesso.
+        </div> <!-- Fecha o corpo-->
+        <div class="modal-footer"> <!--Rodapé do modal para botões de ação-->
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">Fechar</button> <!-- Botão verde para encerrar o aviso-->
+        </div> <!--Fecha o rodapé do modal-->
+      </div> <!--Fecha o conteúdo do modal-->
+    </div> <!--Fecha o diálogo do modal-->
+  </div> <!--Fecha a div principal do modal-->
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="bg-dark text-light text-center py-3"> <!--Rodapé escuro com texto claro e preenchimento vertical-->
+    <p class="mb-0">&copy; 2025 FaTech Manager | Desenvolvido para fins acadêmicos.</p> <!--Texto de copyright e nota acadêmica-->
+  </footer> <!--Fecha o rodapé-->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!--Importa as funções JavaScript do Bootstrap (necessário para o modal e menu mobile)-->
+
+  <!-- Script de Validação e LocalStorage -->
+  <script> // Inicia o bloco de lógica personalizada
+    // === Validação Bootstrap + LocalStorage ===
+    (() => {
+      'use strict'; //Cria uma função autoexecutável para evitar conflitos de variáveis e ativar o modo restrito do JS
+
+      // Seleciona todos os formulários com classe "needs-validation"
+      const forms = document.querySelectorAll('.needs-validation'); //Seleciona o formulário de cadastro
+
+      Array.from(forms).forEach(form => { // Itera sobre o formulário selecionado
+        form.addEventListener('submit', event => { //Escuta o evento de clique no botão de "Salvar"
+          if (!form.checkValidity()) { //Verifica se todos os campos required foram preenchidos corretamente
+            // Se houver campo inválido, impede o envio
+            event.preventDefault(); //Impede o envio se houver erros
+            event.stopPropagation(); //Para a propagação do evento de envio
+          } else { //Bloco executado se os dados estiverem válidos
+            // Se o formulário for válido
+            event.preventDefault(); //Impede que a página recarregue ao salvar
+
+            // ==== SALVAR CLIENTE NO LOCALSTORAGE ====
+            const cliente = { //Cria um objeto JavaScript com os dados digitados
+              nome: document.getElementById('nome').value, //Captura o valor do campo nome
+              email: document.getElementById('email').value, //Captura o valor do campo e-mail
+              telefone: document.getElementById('telefone').value, //Captura o valor do campo telefone
+              setor: document.getElementById('setor').value, //Captura o valor selecionado no setor
+              observacoes: document.getElementById('observacoes').value //Captura o texto das observações
+            }; //Fecha o objeto cliente
+
+            // Lê a lista existente (ou cria uma nova)
+            const clientes = JSON.parse(localStorage.getItem('clientes')) || []; //Puxa a lista de clientes já salvos no navegador ou cria uma nova se estiver vazio
+
+            // Adiciona o novo cliente e salva novamente
+            clientes.push(cliente); //Adiciona o novo cliente ao final da lista (array)
+            localStorage.setItem('clientes', JSON.stringify(clientes)); //Salva a lista atualizada de volta na memória do navegador
+
+            // ==== MOSTRAR MODAL DE SUCESSO ====
+            const modal = new bootstrap.Modal(document.getElementById('modalSucesso')); //Instancia o componente de modal do Bootstrap
+            modal.show(); //Exibe o modal de sucesso na tela
+
+            // Limpa o formulário e classes de validação
+            form.reset(); //Limpa todos os campos do formulário
+            form.classList.remove('was-validated'); //Remove as cores de validação verde/vermelho para o próximo uso
+          } //Fecha o bloco else
+
+          // Adiciona classe de validação visual do Bootstrap
+          form.classList.add('was-validated'); //Adiciona as classes do Bootstrap que mostram visualmente se os campos estão certos ou errados
+        }, false); // Fecha o ouvinte de evento
+      }); //Fecha o loop forEach
+    })(); //Fecha e executa a função principal
+  // === MÁSCARA DE TELEFONE ===
+  const campoTelefone = document.getElementById('telefone'); //Seleciona o campo de entrada do telefone
+  campoTelefone.addEventListener('input', (e) => { //Executa a função toda vez que o usuário digita no campo de telefone
+    let valor = e.target.value.replace(/\D/g, ''); //remove tudo que não for número
+    if (valor.length > 10) { //Lógica para celular com 9 dígitos (11 dígitos no total com DDD)
+      valor = valor.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3'); //Aplica a máscara (XX) XXXXX-XXXX
+    } else { //Lógica para telefone fixo com 8 dígitos (10 no total)
+      valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3'); //Aplica a máscara (XX) XXXX-XXXX
+    } //Fecha a condição de tamanho
+    e.target.value = valor; //Devolve o valor formatado para o campo de texto
+  }); //Fecha o evento da máscara
+  </script> <!-- Fecha o bloco do script -->
+</body> <!-- Fecha o corpo da página -->
+</html> <!--Fecha o documento HTML-->
